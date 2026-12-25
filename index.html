@@ -1,0 +1,1822 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Fun Facts • เกมทายใจเรียงลำดับ</title>
+    <style>
+      :root {
+        --bg: #faf7f2;
+        --surface: #ffffff;
+        --surface-soft: #f3ede2;
+        --border: #e5dec9;
+        --ink: #231f20;
+        --muted: #6e655f;
+        --brand: #e85d3f;
+        --brand-hover: #d14a2d;
+        --brand-ink: #ffffff;
+        --accent: #2a9d8f;
+        --success: #1f8a5b;
+        --success-bg: #e7f6ee;
+        --danger: #d64045;
+        --danger-bg: #fceaea;
+        --radius: 16px;
+        --shadow:
+          0 4px 16px rgba(35, 31, 32, 0.07), 0 1px 3px rgba(35, 31, 32, 0.05);
+        --font:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai",
+          "Sarabun", Tahoma, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        line-height: 1.5;
+        min-height: 100dvh;
+        touch-action: manipulation;
+      }
+
+      body {
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Header */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(250, 247, 242, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.25rem;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--brand);
+        color: #fff;
+        font-size: 1.1rem;
+        box-shadow: 0 2px 6px rgba(232, 93, 63, 0.3);
+      }
+
+      .topbar-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .stat-pill span.label {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      /* Main Container */
+      .container {
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px;
+      }
+
+      @media (max-width: 600px) {
+        .card {
+          padding: 18px 16px;
+        }
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .section-title {
+        font-size: 1.35rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* Buttons (48px+ touch target) */
+      .btn {
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        min-height: 48px;
+        min-width: 48px;
+        padding: 10px 20px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition:
+          transform 0.12s ease,
+          background-color 0.15s ease,
+          box-shadow 0.15s ease,
+          opacity 0.15s ease;
+        touch-action: manipulation;
+        user-select: none;
+      }
+
+      .btn:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      .btn:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: var(--brand);
+        color: var(--brand-ink);
+        box-shadow: 0 3px 10px rgba(232, 93, 63, 0.25);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--brand-hover);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--border);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background: var(--surface-soft);
+      }
+
+      .btn-icon {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+
+      .btn-full {
+        width: 100%;
+      }
+
+      /* Inputs */
+      .input-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      @media (max-width: 480px) {
+        .input-row {
+          flex-direction: column;
+        }
+      }
+
+      .text-input {
+        flex: 1;
+        min-height: 48px;
+        padding: 10px 14px;
+        font-family: inherit;
+        font-size: 1rem;
+        color: var(--ink);
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        transition:
+          border-color 0.15s ease,
+          background-color 0.15s ease;
+      }
+
+      .text-input:focus {
+        outline: none;
+        border-color: var(--brand);
+        background: var(--surface);
+      }
+
+      .number-input {
+        width: 100%;
+        max-width: 240px;
+        min-height: 64px;
+        font-size: 2rem;
+        font-weight: 800;
+        text-align: center;
+        margin: 0 auto;
+        display: block;
+      }
+
+      /* Player Setup List */
+      .player-chips {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .player-chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 10px 8px 14px;
+        border-radius: 12px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        font-weight: 700;
+      }
+
+      .player-chip-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .color-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 6px;
+        flex-shrink: 0;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+      }
+
+      .player-name-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .remove-btn {
+        min-width: 48px;
+        min-height: 48px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 1.2rem;
+        cursor: pointer;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .remove-btn:hover {
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      .empty-state {
+        margin-top: 16px;
+        padding: 24px 16px;
+        text-align: center;
+        border: 2px dashed var(--border);
+        border-radius: 14px;
+        color: var(--muted);
+        background: var(--bg);
+      }
+
+      .round-options {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+
+      .round-btn {
+        flex: 1;
+        min-width: 90px;
+      }
+
+      .round-btn.active {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+
+      .rules-box {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--surface-soft);
+        font-size: 0.92rem;
+        color: var(--ink);
+      }
+
+      .rules-box ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+
+      .rules-box li + li {
+        margin-top: 4px;
+      }
+
+      /* Question Banner */
+      .question-card {
+        background: linear-gradient(135deg, #fffdf9 0%, #fff5ea 100%);
+        border: 2px solid #f3d9b8;
+        text-align: center;
+        padding: 24px 20px;
+      }
+
+      .question-eyebrow {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: #fce6cd;
+        color: #9a4816;
+        font-size: 0.85rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+
+      .question-text {
+        font-size: clamp(1.2rem, 3.2vw, 1.65rem);
+        font-weight: 800;
+        line-height: 1.4;
+        color: var(--ink);
+      }
+
+      /* Pass & Play Privacy Screen */
+      .privacy-box {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 28px 16px;
+      }
+
+      .player-badge-lg {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #1f1b18;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      .error-msg {
+        color: var(--danger);
+        font-size: 0.92rem;
+        font-weight: 700;
+        margin-top: 8px;
+        min-height: 1.3em;
+      }
+
+      /* Arrow-Shaped Player Tiles */
+      .order-guide {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 10px;
+        padding: 0 4px;
+      }
+
+      .arrow-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .arrow-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition:
+          transform 0.22s ease,
+          opacity 0.2s ease;
+      }
+
+      .arrow-row.dragging {
+        opacity: 0.55;
+        transform: scale(0.98);
+      }
+
+      .arrow-row.drag-over {
+        transform: translateY(2px);
+      }
+
+      .arrow-tile {
+        flex: 1;
+        min-height: 68px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 34px 12px 18px;
+        color: #1f1b18;
+        font-weight: 800;
+        border-radius: 14px 4px 4px 14px;
+        clip-path: polygon(
+          0% 0%,
+          calc(100% - 22px) 0%,
+          100% 50%,
+          calc(100% - 22px) 100%,
+          0% 100%
+        );
+        box-shadow: 0 4px 12px rgba(35, 31, 32, 0.1);
+        cursor: grab;
+        user-select: none;
+        transition:
+          transform 0.18s ease,
+          filter 0.2s ease,
+          opacity 0.25s ease;
+      }
+
+      .arrow-tile:active {
+        cursor: grabbing;
+      }
+
+      .arrow-tile.static {
+        cursor: default;
+      }
+
+      .arrow-tile.revealable {
+        cursor: pointer;
+      }
+
+      .arrow-tile.revealable:hover {
+        transform: translateX(3px);
+      }
+
+      .arrow-tile-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .rank-num {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.78);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .tile-player-name {
+        font-size: 1.08rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* 3D Flip Number Badge */
+      .flip-wrap {
+        perspective: 600px;
+        flex-shrink: 0;
+      }
+
+      .flip-card {
+        min-width: 68px;
+        height: 44px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .flip-card.flipped {
+        transform: rotateY(180deg);
+      }
+
+      .flip-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.15rem;
+        padding: 0 10px;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+      }
+
+      .flip-front {
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--ink);
+      }
+
+      .flip-back {
+        background: #ffffff;
+        color: var(--ink);
+        transform: rotateY(180deg);
+      }
+
+      /* Reorder Controls */
+      .reorder-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .move-btn {
+        min-width: 48px;
+        min-height: 32px;
+        padding: 4px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        touch-action: manipulation;
+      }
+
+      .move-btn:hover:not(:disabled) {
+        background: var(--surface-soft);
+      }
+
+      .move-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      /* Reveal States */
+      .arrow-row.is-valid .arrow-tile {
+        box-shadow: 0 4px 14px rgba(31, 138, 91, 0.22);
+      }
+
+      .arrow-row.is-bust .arrow-tile {
+        filter: grayscale(0.45) brightness(0.95);
+        opacity: 0.78;
+      }
+
+      .status-tag {
+        min-width: 92px;
+        text-align: center;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        flex-shrink: 0;
+        opacity: 0;
+        transform: scale(0.9);
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .status-tag.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .status-tag.valid {
+        background: var(--success-bg);
+        color: var(--success);
+      }
+
+      .status-tag.bust {
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      @media (max-width: 520px) {
+        .arrow-row {
+          flex-wrap: wrap;
+        }
+        .status-tag {
+          width: 100%;
+        }
+      }
+
+      .score-banner {
+        margin-top: 18px;
+        padding: 16px;
+        border-radius: 14px;
+        background: var(--surface-soft);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .score-big {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--brand);
+      }
+
+      /* Final Screen */
+      .final-score-circle {
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--brand), #f4845f);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 12px auto 16px;
+        box-shadow: 0 8px 24px rgba(232, 93, 63, 0.3);
+      }
+
+      .final-score-circle strong {
+        font-size: 2.3rem;
+        line-height: 1.1;
+      }
+
+      .final-score-circle span {
+        font-size: 0.85rem;
+        opacity: 0.92;
+      }
+
+      .action-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .action-row .btn {
+        flex: 1;
+        min-width: 180px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">➔</span>
+          <span>Fun Facts</span>
+        </div>
+        <div class="topbar-controls">
+          <div id="hud-round" class="stat-pill hidden">
+            <span class="label">รอบ</span>
+            <span id="hud-round-val">1/8</span>
+          </div>
+          <div id="hud-score" class="stat-pill hidden">
+            <span class="label">คะแนนทีม</span>
+            <span id="hud-score-val">0</span>
+          </div>
+          <button
+            id="sound-toggle-btn"
+            class="btn btn-secondary btn-icon"
+            type="button"
+            aria-pressed="true"
+          >
+            🔊 เสียง: เปิด
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 1. Setup Screen -->
+      <section id="screen-setup" class="card">
+        <h1 class="section-title">
+          เตรียมวงเล่น Fun Facts (ส่งเครื่องเล่นต่อกัน)
+        </h1>
+        <p class="muted">
+          เพิ่มชื่อผู้เล่น 2–8 คน
+          จากนั้นส่งเครื่องให้เพื่อนแต่ละคนใส่คำตอบแบบลับ
+          แล้วช่วยกันเรียงลูกศรจากน้อยไปมาก
+        </p>
+
+        <form id="add-player-form" class="input-row" autocomplete="off">
+          <input
+            id="player-name-input"
+            class="text-input"
+            type="text"
+            maxlength="20"
+            placeholder="พิมพ์ชื่อผู้เล่น เช่น มิน, ก้อง, แพร..."
+            aria-label="ชื่อผู้เล่น"
+          />
+          <button class="btn btn-secondary" type="submit">
+            + เพิ่มผู้เล่น
+          </button>
+        </form>
+        <div id="setup-error" class="error-msg" role="alert"></div>
+
+        <div id="player-list-wrap"></div>
+
+        <div style="margin-top: 20px">
+          <div style="font-weight: 700; margin-bottom: 4px">
+            จำนวนรอบที่ต้องการเล่น
+          </div>
+          <div class="round-options" id="round-options">
+            <button
+              type="button"
+              class="btn btn-secondary round-btn"
+              data-rounds="4"
+            >
+              4 รอบ
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary round-btn"
+              data-rounds="6"
+            >
+              6 รอบ
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary round-btn active"
+              data-rounds="8"
+            >
+              8 รอบ (มาตรฐาน)
+            </button>
+          </div>
+        </div>
+
+        <div class="rules-box">
+          <strong>กติกาสั้นๆ:</strong>
+          <ul>
+            <li>
+              ทุกคนดูโจทย์เดียวกัน
+              แล้วส่งเครื่องให้แต่ละคนใส่คำตอบเป็นตัวเลขแบบลับ
+            </li>
+            <li>
+              ช่วยกันเดาและเรียงลูกศรของทุกคนจาก
+              <strong>น้อยที่สุด (บน)</strong> ไป
+              <strong>มากที่สุด (ล่าง)</strong>
+            </li>
+            <li>
+              เปิดเผยตัวเลข! ลูกศรที่เรียงถูกตามลำดับจะได้รับ
+              <strong>+1 คะแนน</strong> ส่วนลูกศรที่ผิดลำดับจะถูกตัดออกในรอบนั้น
+            </li>
+          </ul>
+        </div>
+
+        <div class="action-row">
+          <button
+            id="start-game-btn"
+            class="btn btn-primary btn-full"
+            type="button"
+            disabled
+          >
+            เริ่มเกมเลย
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Secret Input Screen (Pass & Play) -->
+      <section
+        id="screen-input"
+        class="hidden"
+        style="display: flex; flex-direction: column; gap: 16px"
+      >
+        <div class="card question-card">
+          <span id="input-round-badge" class="question-eyebrow"
+            >รอบที่ 1 / 8</span
+          >
+          <h2 id="input-question-text" class="question-text"></h2>
+        </div>
+
+        <!-- Privacy Gate -->
+        <div id="privacy-gate" class="card privacy-box">
+          <p class="muted">
+            ส่งเครื่องให้ผู้เล่นคนถัดไป (ระวังอย่าให้เพื่อนแอบดูหน้าจอนะ!)
+          </p>
+          <div id="gate-player-badge" class="player-badge-lg"></div>
+          <button
+            id="unlock-input-btn"
+            class="btn btn-primary"
+            type="button"
+            style="min-width: 240px"
+          >
+            พร้อมแล้ว แตะเพื่อใส่คำตอบ
+          </button>
+        </div>
+
+        <!-- Actual Secret Number Form -->
+        <form
+          id="secret-answer-form"
+          class="card hidden"
+          style="text-align: center"
+          autocomplete="off"
+        >
+          <div
+            id="active-player-badge"
+            class="player-badge-lg"
+            style="margin-bottom: 14px"
+          ></div>
+          <p class="muted" style="margin-bottom: 14px">
+            พิมพ์คำตอบของคุณเป็นตัวเลข (เช่น 0–100 หรือตัวเลขตามโจทย์)
+          </p>
+          <input
+            id="secret-number-input"
+            class="text-input number-input"
+            type="number"
+            step="any"
+            inputmode="decimal"
+            placeholder="?"
+            aria-label="คำตอบตัวเลขของคุณ"
+          />
+          <div id="answer-error" class="error-msg" role="alert"></div>
+          <div style="margin-top: 16px">
+            <button
+              class="btn btn-primary"
+              type="submit"
+              style="min-width: 240px"
+            >
+              ยืนยันคำตอบ (ซ่อนตัวเลข)
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. Arrange Arrow Tiles Screen -->
+      <section
+        id="screen-arrange"
+        class="hidden"
+        style="display: flex; flex-direction: column; gap: 16px"
+      >
+        <div class="card question-card">
+          <span id="arrange-round-badge" class="question-eyebrow"
+            >รอบที่ 1 / 8</span
+          >
+          <h2 id="arrange-question-text" class="question-text"></h2>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">ช่วยกันเรียงลำดับลูกศร</h3>
+          <p class="muted" style="margin-bottom: 14px">
+            ลากการ์ดลูกศร หรือกดปุ่ม ▲ ▼
+            เพื่อเรียงจากคำตอบที่คิดว่าน้อยที่สุดไปมากที่สุด
+          </p>
+
+          <div class="order-guide">
+            <span>⬆ น้อยที่สุด</span>
+            <span>⬇ มากที่สุด</span>
+          </div>
+
+          <div id="arrange-list" class="arrow-list"></div>
+
+          <div class="action-row">
+            <button
+              id="lock-reveal-btn"
+              class="btn btn-primary btn-full"
+              type="button"
+            >
+              ล็อกลำดับและเปิดคำตอบ!
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Reveal & Round Score Screen -->
+      <section
+        id="screen-reveal"
+        class="hidden"
+        style="display: flex; flex-direction: column; gap: 16px"
+      >
+        <div class="card question-card">
+          <span id="reveal-round-badge" class="question-eyebrow"
+            >เฉลยรอบที่ 1 / 8</span
+          >
+          <h2 id="reveal-question-text" class="question-text"></h2>
+        </div>
+
+        <div class="card">
+          <p id="reveal-hint" class="muted" style="margin-bottom: 12px">
+            แตะที่ลูกศรหรือกดปุ่มด้านล่างเพื่อเปิดเฉลยทีละคน
+          </p>
+          <div class="order-guide">
+            <span>⬆ น้อยที่สุด</span>
+            <span>⬇ มากที่สุด</span>
+          </div>
+
+          <div id="reveal-list" class="arrow-list"></div>
+
+          <div id="round-score-banner" class="score-banner hidden">
+            <div>
+              <div style="font-weight: 800; font-size: 1.05rem">
+                สรุปคะแนนรอบนี้
+              </div>
+              <div id="round-score-detail" class="muted"></div>
+            </div>
+            <div id="round-score-plus" class="score-big">+0 คะแนน</div>
+          </div>
+
+          <div class="action-row">
+            <button
+              id="reveal-next-btn"
+              class="btn btn-primary btn-full"
+              type="button"
+            >
+              เปิดเฉลยใบถัดไป
+            </button>
+            <button
+              id="next-round-btn"
+              class="btn btn-primary btn-full hidden"
+              type="button"
+            >
+              ไปรอบถัดไป ➔
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Final Game Over Screen -->
+      <section id="screen-final" class="card hidden" style="text-align: center">
+        <span class="question-eyebrow">จบเกมแล้ว!</span>
+        <h2 class="section-title" style="font-size: 1.6rem">คะแนนรวมของทีม</h2>
+
+        <div class="final-score-circle">
+          <strong id="final-score-val">0</strong>
+          <span id="final-score-max">เต็ม 32</span>
+        </div>
+
+        <h3
+          id="final-rank-title"
+          style="font-size: 1.3rem; font-weight: 800; margin-bottom: 6px"
+        ></h3>
+        <p id="final-rank-desc" class="muted"></p>
+
+        <div class="action-row" style="margin-top: 24px">
+          <button id="play-again-btn" class="btn btn-primary" type="button">
+            เล่นใหม่อีกครั้ง (ผู้เล่นเดิม)
+          </button>
+          <button
+            id="change-players-btn"
+            class="btn btn-secondary"
+            type="button"
+          >
+            กลับไปหน้าตั้งค่าผู้เล่น
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // ============================================================
+      // รายการคำถาม (เพิ่ม แก้ไข หรือลบโจทย์ภาษาไทยได้ที่นี่เลย)
+      // ============================================================
+      const QUESTIONS = [
+        "คุณให้คะแนนความอดทนของตัวเองเต็ม 100 เท่าไหร่?",
+        "ถ้าต้องอยู่คนเดียวในบ้านร้าง 1 คืน คุณคิดว่าตัวเองจะรอดกี่เปอร์เซ็นต์?",
+        "คุณใช้เวลาบนมือถือเฉลี่ยวันละกี่ชั่วโมง?",
+        "คุณคิดว่าตัวเองขับรถเก่งแค่ไหน เต็ม 100?",
+        "ถ้าเพื่อนยืมเงิน 1,000 บาท คุณคิดว่าจะได้คืนภายใน 1 เดือนกี่เปอร์เซ็นต์?",
+        "คุณตื่นสายบ่อยแค่ไหนในรอบ 1 เดือน (กี่วัน)?",
+        "คุณให้คะแนนทักษะการทำอาหารของตัวเองเต็ม 100 เท่าไหร่?",
+        "ถ้าพรุ่งนี้ต้องขึ้นเวทีร้องเพลงต่อหน้าคน 500 คน คุณตื่นเต้นกี่เปอร์เซ็นต์?",
+        "ใน 1 สัปดาห์ คุณสั่งอาหารเดลิเวอรีหรือกินข้าวนอกบ้านกี่มื้อ?",
+        "คุณคิดว่าตัวเองเก็บความลับเก่งแค่ไหน เต็ม 100?",
+        "คุณให้คะแนนความเป็นคนเจ้าระเบียบของตัวเองเต็ม 100 เท่าไหร่?",
+        "ถ้าต้องเดินป่าโดยไม่มีสัญญาณมือถือ 3 วัน คุณรอดได้กี่เปอร์เซ็นต์?",
+        "คุณชอบดูหนังผีมากแค่ไหน เต็ม 100?",
+        "โดยปกติคุณนอนหลับวันละกี่ชั่วโมง?",
+        "คุณคิดว่าตัวเองเป็นคนขี้ลืมระดับไหน เต็ม 100?",
+        "ถ้าถูกลอตเตอรี่รางวัลที่ 1 โอกาสที่คุณจะลาออกจากงานทันทีมีกี่เปอร์เซ็นต์?",
+        "คุณให้คะแนนความสามารถในการพูดภาษาอังกฤษของตัวเองเต็ม 100 เท่าไหร่?",
+        "คุณดื่มน้ำเปล่าวันละประมาณกี่แก้ว?",
+        "ความมั่นใจเวลาต้องพรีเซนต์งานต่อหน้าผู้บริหารของคุณ เต็ม 100 ให้เท่าไหร่?",
+        "ถ้าต้องงดโซเชียลมีเดีย คุณคิดว่าตัวเองทำได้วัน",
+        "คุณให้คะแนนความโรแมนติกของตัวเองเต็ม 100 เท่าไหร่?",
+        "ใน 1 เดือน คุณช้อปปิ้งออนไลน์ประมาณกี่ครั้ง?",
+        "ถ้าเกิดซอมบี้บุกเมือง คุณคิดว่าจะเอาชีวิตรอดได้กี่วัน?",
+        "คุณให้คะแนนความตรงต่อเวลาของตัวเองเต็ม 100 เท่าไหร่?",
+        "คุณคิดว่าตัวเองเป็นคนหัวร้อนง่ายแค่ไหน เต็ม 100?",
+        "คุณให้คะแนนความมั่นใจในหน้าตาตัวเองเต็ม 100 เท่าไหร่?",
+        "คุณคิดว่าตัวเองเป็นคนขี้เกรงใจระดับไหน เต็ม 100?",
+        "คุณให้คะแนนทักษะการอ่านใจคนอื่นเต็ม 100 เท่าไหร่?",
+        "คุณคิดว่าตัวเองเป็นคนดื้อรั้นแค่ไหน เต็ม 100?",
+        "คุณให้คะแนนความมีน้ำใจของตัวเองเต็ม 100 เท่าไหร่?",
+        "คุณคิดว่าตัวเองเป็นคนติดเล่น/ขี้เล่นระดับไหน เต็ม 100?",
+        "คุณให้คะแนนความรับผิดชอบของตัวเองเต็ม 100 เท่าไหร่?",
+        "คุณคิดว่าตัวเองมีเซนส์เรื่องแฟชั่นแค่ไหน เต็ม 100?",
+        "คุณให้คะแนนความใจเย็นเวลาเจอรถติดเต็ม 100 เท่าไหร่?",
+        "คุณคิดว่าตัวเองเป็นคนขี้อายระดับไหน เต็ม 100?",
+        "คุณให้คะแนนความกล้าเสี่ยงของตัวเองเต็ม 100 เท่าไหร่?",
+        "คุณคิดว่าตัวเองเป็นคนช่างเลือกแค่ไหน เต็ม 100?",
+        "คุณให้คะแนนความจำหน้าคน/ชื่อคนเต็ม 100 เท่าไหร่?",
+        "คุณคิดว่าตัวเองเป็นคนขี้สงสัยระดับไหน เต็ม 100?",
+        "คุณให้คะแนนความมีอารมณ์ขันของตัวเองเต็ม 100 เท่าไหร่?",
+        "คุณคิดว่าตัวเองเป็นคนเก็บอารมณ์เก่งแค่ไหน เต็ม 100?",
+        "คุณให้คะแนนความมีวินัยในการออกกำลังกายเต็ม 100 เท่าไหร่?",
+        "คุณคิดว่าตัวเองเป็นคนหัวไว/เรียนรู้เร็วแค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเป็นหล่อหรือสวยเเค่ไหน เต็ม 100?",
+        "คุณคิดว่าถ้าไปจีบ คุณมีโอกาศจีบติดแค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเจ้าชู้แค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองขยันแค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองขี้เกลียดแค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองมีโอกาศแค่ไหนที่จะทักไปหาคนเก่า เต็ม 100?",
+        "คุณคิดว่าตัวเองคออ่อนแค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองกินของหวานได้เยอะแค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเก่งวิชาคณิตศาสตร์แค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเก่งวิชาภาษาอังกฤษแค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเก่งวิชาภาษาไทยแค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเก่งวิชาเคมีแค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเก่งวิชาชีวะแค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเก่งวิชาประวัติศาสตร์แค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเก่งวิชาวิทยาศาสตร์แค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเก่งวิชาฟิสิกส์แค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองเก่งวิชาคอมพิวเตอร์แค่ไหน เต็ม 100?",
+        "คุณคิดว่าตัวเองขี้อายแค่ไหน เต็ม 100?",
+        
+      ];
+
+      // สีลูกศรประจำตัวผู้เล่น (พาสเทลสดใส อ่านง่ายบนพื้นหลังสว่าง)
+      const PLAYER_COLORS = [
+        "#FFD166", // เหลืองอุ่น
+        "#8ECAE6", // ฟ้าสดใส
+        "#FFADAD", // ชมพูคอรัล
+        "#A8E6CF", // เขียวมินต์
+        "#CDB4DB", // ม่วงลาเวนเดอร์
+        "#FFB5A7", // พีช
+        "#9BF6FF", // ฟ้าไอซ์
+        "#FDFFB6", // เหลืองเลมอน
+      ];
+
+      // ============================================================
+      // Web Audio API (เสียงเอฟเฟกต์แบบ Offline 100%)
+      // ============================================================
+      const SoundFX = (() => {
+        let enabled = true;
+        let ctx = null;
+
+        function getCtx() {
+          if (!enabled) return null;
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function playTone(
+          freq,
+          duration,
+          type = "sine",
+          delay = 0,
+          gainVal = 0.12,
+        ) {
+          const audio = getCtx();
+          if (!audio) return;
+          const now = audio.currentTime + delay;
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(audio.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+
+        return {
+          isEnabled: () => enabled,
+          toggle: () => {
+            enabled = !enabled;
+            if (enabled) playTone(520, 0.08, "triangle", 0, 0.08);
+            return enabled;
+          },
+          click: () => playTone(460, 0.06, "triangle", 0, 0.07),
+          reveal: () => {
+            playTone(523.25, 0.14, "sine", 0, 0.1);
+            playTone(659.25, 0.18, "sine", 0.07, 0.1);
+          },
+          bust: () => {
+            playTone(210, 0.18, "sawtooth", 0, 0.08);
+            playTone(155, 0.25, "sawtooth", 0.12, 0.08);
+          },
+          roundComplete: () => {
+            playTone(523.25, 0.14, "triangle", 0, 0.1);
+            playTone(659.25, 0.14, "triangle", 0.1, 0.1);
+            playTone(783.99, 0.26, "triangle", 0.2, 0.11);
+          },
+        };
+      })();
+
+      // ============================================================
+      // สถานะเกม (Game State)
+      // ============================================================
+      const state = {
+        players: [], // { id, name, color }
+        totalRounds: 8,
+        currentRound: 0, // 1-based
+        score: 0,
+        deck: [],
+        currentQuestion: "",
+        inputIndex: 0,
+        answers: {}, // playerId -> number
+        orderedIds: [], // playerId[]
+        dragSrcIndex: null,
+      };
+
+      // DOM Elements
+      const screens = {
+        setup: document.getElementById("screen-setup"),
+        input: document.getElementById("screen-input"),
+        arrange: document.getElementById("screen-arrange"),
+        reveal: document.getElementById("screen-reveal"),
+        final: document.getElementById("screen-final"),
+      };
+
+      const hudRound = document.getElementById("hud-round");
+      const hudRoundVal = document.getElementById("hud-round-val");
+      const hudScore = document.getElementById("hud-score");
+      const hudScoreVal = document.getElementById("hud-score-val");
+      const soundBtn = document.getElementById("sound-toggle-btn");
+
+      const addPlayerForm = document.getElementById("add-player-form");
+      const playerNameInput = document.getElementById("player-name-input");
+      const setupError = document.getElementById("setup-error");
+      const playerListWrap = document.getElementById("player-list-wrap");
+      const startGameBtn = document.getElementById("start-game-btn");
+      const roundOptions = document.getElementById("round-options");
+
+      const inputRoundBadge = document.getElementById("input-round-badge");
+      const inputQuestionText = document.getElementById("input-question-text");
+      const privacyGate = document.getElementById("privacy-gate");
+      const gatePlayerBadge = document.getElementById("gate-player-badge");
+      const unlockInputBtn = document.getElementById("unlock-input-btn");
+      const secretAnswerForm = document.getElementById("secret-answer-form");
+      const activePlayerBadge = document.getElementById("active-player-badge");
+      const secretNumberInput = document.getElementById("secret-number-input");
+      const answerError = document.getElementById("answer-error");
+
+      const arrangeRoundBadge = document.getElementById("arrange-round-badge");
+      const arrangeQuestionText = document.getElementById(
+        "arrange-question-text",
+      );
+      const arrangeList = document.getElementById("arrange-list");
+      const lockRevealBtn = document.getElementById("lock-reveal-btn");
+
+      const revealRoundBadge = document.getElementById("reveal-round-badge");
+      const revealQuestionText = document.getElementById(
+        "reveal-question-text",
+      );
+      const revealHint = document.getElementById("reveal-hint");
+      const revealList = document.getElementById("reveal-list");
+      const roundScoreBanner = document.getElementById("round-score-banner");
+      const roundScoreDetail = document.getElementById("round-score-detail");
+      const roundScorePlus = document.getElementById("round-score-plus");
+      const revealNextBtn = document.getElementById("reveal-next-btn");
+      const nextRoundBtn = document.getElementById("next-round-btn");
+
+      const finalScoreVal = document.getElementById("final-score-val");
+      const finalScoreMax = document.getElementById("final-score-max");
+      const finalRankTitle = document.getElementById("final-rank-title");
+      const finalRankDesc = document.getElementById("final-rank-desc");
+      const playAgainBtn = document.getElementById("play-again-btn");
+      const changePlayersBtn = document.getElementById("change-players-btn");
+
+      // ============================================================
+      // ฟังก์ชันช่วยเหลือ
+      // ============================================================
+      function showScreen(name) {
+        Object.entries(screens).forEach(([key, el]) => {
+          el.classList.toggle("hidden", key !== name);
+        });
+        const inGame = name !== "setup" && name !== "final";
+        hudRound.classList.toggle("hidden", !inGame);
+        hudScore.classList.toggle("hidden", !inGame);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateHUD() {
+        hudRoundVal.textContent = `${state.currentRound}/${state.totalRounds}`;
+        hudScoreVal.textContent = `${state.score}`;
+      }
+
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function getPlayerById(id) {
+        return state.players.find((p) => p.id === id);
+      }
+
+      function renderPlayerBadge(el, player) {
+        el.style.background = player.color;
+        el.textContent = player.name;
+      }
+
+      // หาลำดับที่ถูกต้องมากที่สุด (Longest Non-Decreasing Subsequence)
+      // เพื่อตัดเฉพาะลูกศรที่ทำให้ลำดับผิดออก ตามกติกา Fun Facts
+      function computeValidIndices(values) {
+        const n = values.length;
+        if (n === 0) return new Set();
+        const dp = new Array(n).fill(1);
+        const prev = new Array(n).fill(-1);
+
+        let bestLen = 1;
+        let bestEnd = 0;
+
+        for (let i = 0; i < n; i++) {
+          for (let j = 0; j < i; j++) {
+            if (values[j] <= values[i] && dp[j] + 1 > dp[i]) {
+              dp[i] = dp[j] + 1;
+              prev[i] = j;
+            }
+          }
+          if (dp[i] > bestLen) {
+            bestLen = dp[i];
+            bestEnd = i;
+          }
+        }
+
+        const valid = new Set();
+        let cur = bestEnd;
+        while (cur !== -1) {
+          valid.add(cur);
+          cur = prev[cur];
+        }
+        return valid;
+      }
+
+      // ============================================================
+      // 1. หน้าตั้งค่าผู้เล่น (Setup)
+      // ============================================================
+      function renderSetupPlayers() {
+        if (state.players.length === 0) {
+          playerListWrap.innerHTML = `
+          <div class="empty-state">
+            ยังไม่มีผู้เล่น — พิมพ์ชื่อผู้เล่นด้านบนอย่างน้อย 2 คน (สูงสุด 15 คน) เพื่อเริ่มเกม
+          </div>
+        `;
+        } else {
+          const wrap = document.createElement("div");
+          wrap.className = "player-chips";
+
+          state.players.forEach((p, idx) => {
+            const chip = document.createElement("div");
+            chip.className = "player-chip";
+
+            const left = document.createElement("div");
+            left.className = "player-chip-left";
+
+            const dot = document.createElement("span");
+            dot.className = "color-dot";
+            dot.style.background = p.color;
+
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "player-name-text";
+            nameSpan.textContent = `${idx + 1}. ${p.name}`;
+
+            left.append(dot, nameSpan);
+
+            const delBtn = document.createElement("button");
+            delBtn.className = "remove-btn";
+            delBtn.type = "button";
+            delBtn.title = `ลบ ${p.name}`;
+            delBtn.setAttribute("aria-label", `ลบผู้เล่น ${p.name}`);
+            delBtn.textContent = "✕";
+            delBtn.addEventListener("click", () => {
+              SoundFX.click();
+              state.players = state.players.filter((item) => item.id !== p.id);
+              // Reassign colors cleanly
+              state.players.forEach((item, i) => {
+                item.color = PLAYER_COLORS[i % PLAYER_COLORS.length];
+              });
+              setupError.textContent = "";
+              renderSetupPlayers();
+            });
+
+            chip.append(left, delBtn);
+            wrap.appendChild(chip);
+          });
+
+          playerListWrap.innerHTML = "";
+          playerListWrap.appendChild(wrap);
+        }
+
+        startGameBtn.disabled = state.players.length < 2;
+        startGameBtn.textContent =
+          state.players.length < 2
+            ? `ต้องการผู้เล่นอีก ${2 - state.players.length} คน`
+            : `เริ่มเกมเลย (${state.players.length} คน)`;
+      }
+
+      addPlayerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = playerNameInput.value.trim();
+        setupError.textContent = "";
+
+        if (!name) {
+          setupError.textContent = "กรุณาพิมพ์ชื่อผู้เล่นก่อนเพิ่มครับ";
+          return;
+        }
+        if (state.players.length >= 15) {
+          setupError.textContent = "เพิ่มผู้เล่นได้สูงสุด 15 คนต่อวงครับ";
+          return;
+        }
+        if (
+          state.players.some((p) => p.name.toLowerCase() === name.toLowerCase())
+        ) {
+          setupError.textContent =
+            "มีผู้เล่นชื่อนี้อยู่แล้ว กรุณาใช้ชื่ออื่นครับ";
+          return;
+        }
+
+        SoundFX.click();
+        state.players.push({
+          id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          name,
+          color: PLAYER_COLORS[state.players.length % PLAYER_COLORS.length],
+        });
+        playerNameInput.value = "";
+        playerNameInput.focus();
+        renderSetupPlayers();
+      });
+
+      roundOptions.addEventListener("click", (e) => {
+        const btn = e.target.closest(".round-btn");
+        if (!btn) return;
+        SoundFX.click();
+        state.totalRounds = Number(btn.dataset.rounds);
+        roundOptions
+          .querySelectorAll(".round-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+
+      soundBtn.addEventListener("click", () => {
+        const on = SoundFX.toggle();
+        soundBtn.setAttribute("aria-pressed", String(on));
+        soundBtn.textContent = on ? "🔊 เสียง: เปิด" : "🔇 เสียง: ปิด";
+      });
+
+      // ============================================================
+      // 2. เริ่มเกม และจัดการรอบ (Game & Round Flow)
+      // ============================================================
+      function startGame() {
+        SoundFX.click();
+        state.currentRound = 0;
+        state.score = 0;
+        state.deck = shuffle(QUESTIONS);
+        nextRound();
+      }
+
+      function nextRound() {
+        state.currentRound += 1;
+        if (state.currentRound > state.totalRounds) {
+          showFinalScreen();
+          return;
+        }
+
+        if (state.deck.length === 0) {
+          state.deck = shuffle(QUESTIONS);
+        }
+        state.currentQuestion = state.deck.pop();
+        state.inputIndex = 0;
+        state.answers = {};
+        state.orderedIds = shuffle(state.players.map((p) => p.id));
+
+        updateHUD();
+        showInputStep();
+      }
+
+      function showInputStep() {
+        showScreen("input");
+        inputRoundBadge.textContent = `รอบที่ ${state.currentRound} / ${state.totalRounds}`;
+        inputQuestionText.textContent = state.currentQuestion;
+
+        const player = state.players[state.inputIndex];
+        renderPlayerBadge(gatePlayerBadge, player);
+        renderPlayerBadge(activePlayerBadge, player);
+
+        privacyGate.classList.remove("hidden");
+        secretAnswerForm.classList.add("hidden");
+        secretNumberInput.value = "";
+        answerError.textContent = "";
+      }
+
+      unlockInputBtn.addEventListener("click", () => {
+        SoundFX.click();
+        privacyGate.classList.add("hidden");
+        secretAnswerForm.classList.remove("hidden");
+        secretNumberInput.focus();
+      });
+
+      secretAnswerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = secretNumberInput.value.trim();
+        const num = Number(raw);
+        if (raw === "" || Number.isNaN(num) || !Number.isFinite(num)) {
+          answerError.textContent = "กรุณากรอกคำตอบเป็นตัวเลขที่ถูกต้องครับ";
+          return;
+        }
+
+        SoundFX.click();
+        const player = state.players[state.inputIndex];
+        state.answers[player.id] = num;
+        state.inputIndex += 1;
+
+        if (state.inputIndex < state.players.length) {
+          showInputStep();
+        } else {
+          showArrangeStep();
+        }
+      });
+
+      // ============================================================
+      // 3. หน้าเรียงลำดับลูกศร (Arrange Tiles)
+      // ============================================================
+      function showArrangeStep() {
+        showScreen("arrange");
+        arrangeRoundBadge.textContent = `รอบที่ ${state.currentRound} / ${state.totalRounds}`;
+        arrangeQuestionText.textContent = state.currentQuestion;
+        renderArrangeList();
+      }
+
+      function moveTile(fromIdx, toIdx) {
+        if (toIdx < 0 || toIdx >= state.orderedIds.length || fromIdx === toIdx)
+          return;
+        SoundFX.click();
+        const [moved] = state.orderedIds.splice(fromIdx, 1);
+        state.orderedIds.splice(toIdx, 0, moved);
+        renderArrangeList();
+      }
+
+      function renderArrangeList() {
+        arrangeList.innerHTML = "";
+        state.orderedIds.forEach((pid, idx) => {
+          const player = getPlayerById(pid);
+          const row = document.createElement("div");
+          row.className = "arrow-row";
+          row.dataset.index = String(idx);
+
+          const tile = document.createElement("div");
+          tile.className = "arrow-tile";
+          tile.style.background = player.color;
+          tile.draggable = true;
+
+          tile.addEventListener("dragstart", (e) => {
+            state.dragSrcIndex = idx;
+            row.classList.add("dragging");
+            e.dataTransfer.effectAllowed = "move";
+          });
+          tile.addEventListener("dragend", () => {
+            row.classList.remove("dragging");
+            state.dragSrcIndex = null;
+            arrangeList
+              .querySelectorAll(".arrow-row")
+              .forEach((r) => r.classList.remove("drag-over"));
+          });
+          tile.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            row.classList.add("drag-over");
+          });
+          tile.addEventListener("dragleave", () => {
+            row.classList.remove("drag-over");
+          });
+          tile.addEventListener("drop", (e) => {
+            e.preventDefault();
+            row.classList.remove("drag-over");
+            if (state.dragSrcIndex !== null && state.dragSrcIndex !== idx) {
+              moveTile(state.dragSrcIndex, idx);
+            }
+          });
+
+          const left = document.createElement("div");
+          left.className = "arrow-tile-left";
+
+          const rank = document.createElement("span");
+          rank.className = "rank-num";
+          rank.textContent = String(idx + 1);
+
+          const name = document.createElement("span");
+          name.className = "tile-player-name";
+          name.textContent = player.name;
+
+          left.append(rank, name);
+
+          const flipWrap = document.createElement("div");
+          flipWrap.className = "flip-wrap";
+          flipWrap.innerHTML = `
+          <div class="flip-card">
+            <div class="flip-face flip-front">?</div>
+          </div>
+        `;
+
+          tile.append(left, flipWrap);
+
+          // Accessible Up / Down buttons for smooth mobile & tablet play
+          const controls = document.createElement("div");
+          controls.className = "reorder-controls";
+
+          const upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.className = "move-btn";
+          upBtn.textContent = "▲";
+          upBtn.disabled = idx === 0;
+          upBtn.setAttribute("aria-label", `เลื่อน ${player.name} ขึ้น`);
+          upBtn.addEventListener("click", () => moveTile(idx, idx - 1));
+
+          const downBtn = document.createElement("button");
+          downBtn.type = "button";
+          downBtn.className = "move-btn";
+          downBtn.textContent = "▼";
+          downBtn.disabled = idx === state.orderedIds.length - 1;
+          downBtn.setAttribute("aria-label", `เลื่อน ${player.name} ลง`);
+          downBtn.addEventListener("click", () => moveTile(idx, idx + 1));
+
+          controls.append(upBtn, downBtn);
+          row.append(tile, controls);
+          arrangeList.appendChild(row);
+        });
+      }
+
+      // ============================================================
+      // 4. หน้าเปิดเผยคำตอบและตรวจคะแนน (Reveal & Scoring)
+      // ============================================================
+      lockRevealBtn.addEventListener("click", () => {
+        SoundFX.click();
+        showRevealStep();
+      });
+
+      function showRevealStep() {
+        showScreen("reveal");
+        revealRoundBadge.textContent = `เฉลยรอบที่ ${state.currentRound} / ${state.totalRounds}`;
+        revealQuestionText.textContent = state.currentQuestion;
+        revealHint.classList.remove("hidden");
+        roundScoreBanner.classList.add("hidden");
+        nextRoundBtn.classList.add("hidden");
+        revealNextBtn.classList.remove("hidden");
+
+        const values = state.orderedIds.map((pid) => state.answers[pid]);
+        const validIndices = computeValidIndices(values);
+        const roundPoints = validIndices.size;
+
+        revealList.innerHTML = "";
+        const rowRefs = [];
+        let revealedCount = 0;
+
+        function updateRevealButton() {
+          const remaining = rowRefs.length - revealedCount;
+          if (remaining > 0) {
+            revealNextBtn.textContent = `เปิดเฉลยใบถัดไป (เหลือ ${remaining} ใบ)`;
+          } else {
+            revealNextBtn.classList.add("hidden");
+            revealHint.classList.add("hidden");
+            state.score += roundPoints;
+            updateHUD();
+            setTimeout(() => {
+              SoundFX.roundComplete();
+              roundScoreDetail.textContent = `เรียงถูก ${roundPoints} จาก ${state.players.length} คน • คะแนนสะสม ${state.score} คะแนน`;
+              roundScorePlus.textContent = `+${roundPoints} คะแนน`;
+              roundScoreBanner.classList.remove("hidden");
+
+              nextRoundBtn.textContent =
+                state.currentRound >= state.totalRounds
+                  ? "ดูสรุปผลเกม ➔"
+                  : "ไปรอบถัดไป ➔";
+              nextRoundBtn.classList.remove("hidden");
+            }, 260);
+          }
+        }
+
+        function revealItem(item) {
+          if (item.revealed) return;
+          item.revealed = true;
+          revealedCount += 1;
+          item.tile.classList.remove("revealable");
+          item.tile.classList.add("static");
+          item.tile.removeAttribute("role");
+          item.tile.removeAttribute("tabindex");
+
+          item.flipCard.classList.add("flipped");
+          item.status.classList.add("visible");
+          item.row.classList.add(item.isValid ? "is-valid" : "is-bust");
+          if (item.isValid) {
+            SoundFX.reveal();
+          } else {
+            SoundFX.bust();
+          }
+          updateRevealButton();
+        }
+
+        state.orderedIds.forEach((pid, idx) => {
+          const player = getPlayerById(pid);
+          const val = state.answers[pid];
+          const isValid = validIndices.has(idx);
+
+          const row = document.createElement("div");
+          row.className = "arrow-row";
+
+          const tile = document.createElement("div");
+          tile.className = "arrow-tile revealable";
+          tile.style.background = player.color;
+          tile.setAttribute("role", "button");
+          tile.setAttribute("tabindex", "0");
+          tile.setAttribute("aria-label", `เปิดเฉลยคำตอบของ ${player.name}`);
+
+          const left = document.createElement("div");
+          left.className = "arrow-tile-left";
+
+          const rank = document.createElement("span");
+          rank.className = "rank-num";
+          rank.textContent = String(idx + 1);
+
+          const name = document.createElement("span");
+          name.className = "tile-player-name";
+          name.textContent = player.name;
+
+          left.append(rank, name);
+
+          const flipWrap = document.createElement("div");
+          flipWrap.className = "flip-wrap";
+
+          const flipCard = document.createElement("div");
+          flipCard.className = "flip-card";
+
+          const front = document.createElement("div");
+          front.className = "flip-face flip-front";
+          front.textContent = "?";
+
+          const back = document.createElement("div");
+          back.className = "flip-face flip-back";
+          back.textContent = String(val);
+
+          flipCard.append(front, back);
+          flipWrap.appendChild(flipCard);
+          tile.append(left, flipWrap);
+
+          const status = document.createElement("div");
+          status.className = `status-tag ${isValid ? "valid" : "bust"}`;
+          status.textContent = isValid ? "✓ +1 คะแนน" : "✗ ผิดลำดับ";
+
+          const itemRef = {
+            row,
+            tile,
+            flipCard,
+            status,
+            isValid,
+            revealed: false,
+          };
+          tile.addEventListener("click", () => revealItem(itemRef));
+          tile.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              revealItem(itemRef);
+            }
+          });
+
+          row.append(tile, status);
+          revealList.appendChild(row);
+          rowRefs.push(itemRef);
+        });
+
+        revealNextBtn.onclick = () => {
+          const nextItem = rowRefs.find((item) => !item.revealed);
+          if (nextItem) revealItem(nextItem);
+        };
+
+        updateRevealButton();
+      }
+
+      nextRoundBtn.addEventListener("click", () => {
+        SoundFX.click();
+        nextRound();
+      });
+
+      // ============================================================
+      // 5. หน้าสรุปผลจบเกม (Final Summary)
+      // ============================================================
+      function showFinalScreen() {
+        showScreen("final");
+        const maxScore = state.totalRounds * state.players.length;
+        const pct =
+          maxScore > 0 ? Math.round((state.score / maxScore) * 100) : 0;
+
+        finalScoreVal.textContent = String(state.score);
+        finalScoreMax.textContent = `เต็ม ${maxScore} (${pct}%)`;
+
+        if (pct >= 85) {
+          finalRankTitle.textContent = "ระดับตำนาน! รู้ใจกันสุดๆ";
+          finalRankDesc.textContent =
+            "แทบจะอ่านใจกันออกทุกคำถาม ทีมเวิร์กยอดเยี่ยมมาก!";
+        } else if (pct >= 65) {
+          finalRankTitle.textContent = "เพื่อนซี้รู้ใจ!";
+          finalRankDesc.textContent =
+            "ความสัมพันธ์เหนียวแน่น เดาทางกันได้แม่นยำเลยทีเดียว";
+        } else if (pct >= 40) {
+          finalRankTitle.textContent = "กำลังจูนเข้าหากัน";
+          finalRankDesc.textContent =
+            "มีทั้งจังหวะที่เป๊ะและจังหวะที่เซอร์ไพรส์ ลองเล่นอีกตาเพื่อทำลายสถิติ!";
+        } else {
+          finalRankTitle.textContent = "สายเซอร์ไพรส์ตัวจริง!";
+          finalRankDesc.textContent =
+            "ทุกคนมีความลับที่น่าค้นหาสุดๆ เล่นใหม่อีกรอบเพื่อทำความรู้จักกันมากขึ้นนะ";
+        }
+      }
+
+      startGameBtn.addEventListener("click", startGame);
+      playAgainBtn.addEventListener("click", startGame);
+      changePlayersBtn.addEventListener("click", () => {
+        SoundFX.click();
+        showScreen("setup");
+      });
+
+      // Initial render
+      renderSetupPlayers();
+      showScreen("setup");
+    </script>
+  </body>
+</html>
